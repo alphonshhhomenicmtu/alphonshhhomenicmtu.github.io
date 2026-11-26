@@ -17,7 +17,7 @@
           <h1>Alphonso Labs</h1>
           <p class="subtitle">
             Independent AI Systems, Post-Quantum Security &amp; Zero-Knowledge Engineering.
-            Every project ships with source code, a live deployment, an architecture deck, and a 1080p walkthrough.
+            Every project ships with source code, a live deployment, and an architecture deck.
           </p>
         </div>
         <div class="header-actions">
@@ -28,15 +28,15 @@
 
       <div class="stats-bar">
         <div class="stat-box">
-          <div class="stat-value">15</div>
+          <div class="stat-value">18</div>
           <div class="stat-label">Open-Source Repositories</div>
         </div>
         <div class="stat-box">
-          <div class="stat-value">15</div>
+          <div class="stat-value">18</div>
           <div class="stat-label">Live Web Deployments</div>
         </div>
         <div class="stat-box">
-          <div class="stat-value">15</div>
+          <div class="stat-value">18</div>
           <div class="stat-label">PDF Architecture Decks</div>
         </div>
         <div class="stat-box">
@@ -50,11 +50,11 @@
   <main class="container">
     <section class="controls" aria-label="Filter projects">
       <div class="filter-group" id="filter-group">
-        <button class="filter-btn active" type="button" data-domain="all">All (15)</button>
+        <button class="filter-btn active" type="button" data-domain="all">All (18)</button>
         <button class="filter-btn" type="button" data-domain="wearables">Wearables (2)</button>
         <button class="filter-btn" type="button" data-domain="pqc">Post-Quantum (3)</button>
         <button class="filter-btn" type="button" data-domain="zk">ZK &amp; DeFi (5)</button>
-        <button class="filter-btn" type="button" data-domain="agent">Multi-Agent (5)</button>
+        <button class="filter-btn" type="button" data-domain="agent">Multi-Agent (8)</button>
       </div>
       <input
         id="search-input"
@@ -254,6 +254,42 @@
         demo: "https://alphonshhhomenicmtu.github.io/flux-in-production-studio/",
         deck: "https://alphonshhhomenicmtu.github.io/flux-in-production-studio/flux-production-deck.pdf",
         video: "https://youtu.be/ravl_6X0nKE"
+      },
+      {
+        slug: "contextbridge-codegeist",
+        title: "ContextBridge",
+        domain: "agent",
+        domainLabel: "Enterprise & Agentic",
+        stack: "Atlassian Forge · Rovo · MCP · Teamwork Graph",
+        summary: "Deterministic incident-to-PR context graph, blast-radius scorer, and Rovo/MCP copilot embedded in Jira.",
+        repo: "https://github.com/alphonshhhomenicmtu/contextbridge-codegeist",
+        demo: "https://alphonshhhomenicmtu.github.io/contextbridge-codegeist/",
+        deck: "https://alphonshhhomenicmtu.github.io/contextbridge-codegeist/contextbridge-deck.pdf",
+        video: null
+      },
+      {
+        slug: "trialguard-gxp-codegeist",
+        title: "TrialGuard GxP",
+        domain: "agent",
+        domainLabel: "Enterprise & Agentic",
+        stack: "Atlassian Forge · 21 CFR Part 11 · Rovo · MCP",
+        summary: "Regulatory CAPA, ICH Q9 FMEA, and tamper-evident 21 CFR Part 11 SHA-256 audit studio for Jira and Confluence.",
+        repo: "https://github.com/alphonshhhomenicmtu/trialguard-gxp-codegeist",
+        demo: "https://alphonshhhomenicmtu.github.io/trialguard-gxp-codegeist/",
+        deck: "https://alphonshhhomenicmtu.github.io/trialguard-gxp-codegeist/trialguard-deck.pdf",
+        video: null
+      },
+      {
+        slug: "clausepulse-codegeist",
+        title: "ClausePulse",
+        domain: "agent",
+        domainLabel: "Enterprise & Agentic",
+        stack: "Atlassian Forge · Rovo · MCP · Teamwork Graph",
+        summary: "Contract renewal risk, clause intelligence, and procurement approval copilot inside Jira and Confluence.",
+        repo: "https://github.com/alphonshhhomenicmtu/clausepulse-codegeist",
+        demo: "https://alphonshhhomenicmtu.github.io/clausepulse-codegeist/",
+        deck: "https://alphonshhhomenicmtu.github.io/clausepulse-codegeist/clausepulse-deck.pdf",
+        video: null
       }
     ];
 
@@ -306,7 +342,7 @@
               <a class="link-pill" href="${item.repo}" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
               <a class="link-pill" href="${item.demo}" target="_blank" rel="noopener noreferrer">Live Demo</a>
               <a class="link-pill" href="${item.deck}" target="_blank" rel="noopener noreferrer">PDF Deck</a>
-              <a class="link-pill" href="${item.video}" target="_blank" rel="noopener noreferrer">YouTube Demo</a>
+              ${item.video ? `<a class="link-pill" href="${item.video}" target="_blank" rel="noopener noreferrer">YouTube Demo</a>` : ""}
             </div>
           </article>
         `
