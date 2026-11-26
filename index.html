@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alphonso Labs — Engineering Portfolio</title>
+  <meta name="description" content="Alphonso Labs: Independent AI Systems, Post-Quantum Security & Zero-Knowledge Engineering. Open-source repositories, live web demos, PDF decks, and 1080p walkthroughs.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f17'/%3E%3Cpath d='M32 10L52 50H42L32 29L22 50H12L32 10Z' fill='%2338bdf8'/%3E%3Ccircle cx='32' cy='46' r='4' fill='%2334d399'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <p class="brand-eyebrow">ALPHONSO LABS // OPEN-SOURCE SYSTEMS</p>
+          <h1>Alphonso Labs</h1>
+          <p class="subtitle">
+            Independent AI Systems, Post-Quantum Security &amp; Zero-Knowledge Engineering.
+            Every project ships with source code, a live deployment, an architecture deck, and a 1080p walkthrough.
+          </p>
+        </div>
+        <div class="header-actions">
+          <a class="btn btn-primary" href="https://github.com/alphonshhhomenicmtu" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+          <a class="btn" href="https://www.youtube.com/@alphonshhhomenicmtu" target="_blank" rel="noopener noreferrer">YouTube Channel</a>
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat-box">
+          <div class="stat-value">15</div>
+          <div class="stat-label">Open-Source Repositories</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">15</div>
+          <div class="stat-label">Live Web Deployments</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">15</div>
+          <div class="stat-label">PDF Architecture Decks</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">15</div>
+          <div class="stat-label">1080p Video Walkthroughs</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls" aria-label="Filter projects">
+      <div class="filter-group" id="filter-group">
+        <button class="filter-btn active" type="button" data-domain="all">All (15)</button>
+        <button class="filter-btn" type="button" data-domain="wearables">Wearables (2)</button>
+        <button class="filter-btn" type="button" data-domain="pqc">Post-Quantum (3)</button>
+        <button class="filter-btn" type="button" data-domain="zk">ZK &amp; DeFi (5)</button>
+        <button class="filter-btn" type="button" data-domain="agent">Multi-Agent (5)</button>
+      </div>
+      <input
+        id="search-input"
+        class="search-input"
+        type="search"
+        placeholder="Search by project, chain, or stack..."
+        aria-label="Search projects"
+      >
+    </section>
+
+    <section class="grid" id="project-grid" aria-live="polite"></section>
+
+    <footer class="site-footer">
+      <span>Alphonso Labs · Independent Systems Engineering</span>
+      <span><a href="https://github.com/alphonshhhomenicmtu" target="_blank" rel="noopener noreferrer">github.com/alphonshhhomenicmtu</a></span>
+    </footer>
+  </main>
+
+  <script>
+    const PROJECTS = [
+      {
+        slug: "pulsehud-g2",
+        title: "PulseHUD v2.2",
+        domain: "wearables",
+        domainLabel: "Wearables",
+        stack: "Even Realities G2 · TypeScript",
+        summary: "Smart-glasses HUD streaming live DeFi telemetry, Polymarket odds, and Telegram alerts directly to Even Realities G2 optics.",
+        repo: "https://github.com/alphonshhhomenicmtu/pulsehud-g2",
+        demo: "https://alphonshhhomenicmtu.github.io/pulsehud-g2/",
+        deck: "https://alphonshhhomenicmtu.github.io/pulsehud-g2/pulsehud-deck.pdf",
+        video: "https://youtu.be/EHzgFv-Iw2o"
+      },
+      {
+        slug: "tapehud-g2",
+        title: "TapeHUD G2",
+        domain: "wearables",
+        domainLabel: "Wearables",
+        stack: "Even Realities G2 · Market Microstructure",
+        summary: "Low-latency US equities and 4-CEX orderbook microstructure HUD engineered for Even Realities G2 wearable displays.",
+        repo: "https://github.com/alphonshhhomenicmtu/tapehud-g2",
+        demo: "https://alphonshhhomenicmtu.github.io/tapehud-g2/",
+        deck: "https://alphonshhhomenicmtu.github.io/tapehud-g2/tapehud-deck.pdf",
+        video: "https://youtu.be/zXjNW24c8-8"
+      },
+      {
+        slug: "aegis402-concordium",
+        title: "Aegis402",
+        domain: "pqc",
+        domainLabel: "Post-Quantum & Identity",
+        stack: "Concordium · CIS-8004 · x402",
+        summary: "Concordium CIS-8004/CIS-8 trusted agent firewall and sponsored x402 payment gateway with identity-backed policy enforcement.",
+        repo: "https://github.com/alphonshhhomenicmtu/aegis402-concordium",
+        demo: "https://alphonshhhomenicmtu.github.io/aegis402-concordium/",
+        deck: "https://alphonshhhomenicmtu.github.io/aegis402-concordium/aegis402-grants-deck.pdf",
+        video: "https://youtu.be/0UTSsZeiQyw"
+      },
+      {
+        slug: "aegisqore-qorechain",
+        title: "AegisQore (QoreGuard)",
+        domain: "pqc",
+        domainLabel: "Post-Quantum & Identity",
+        stack: "QoreChain · EVM Policy Registry · MCP",
+        summary: "Post-quantum AI agent firewall and scoped EVM policy registry guarding autonomous treasury execution on QoreChain.",
+        repo: "https://github.com/alphonshhhomenicmtu/aegisqore-qorechain",
+        demo: "https://alphonshhhomenicmtu.github.io/aegisqore-qorechain/",
+        deck: "https://alphonshhhomenicmtu.github.io/aegisqore-qorechain/aegisqore-deck.pdf",
+        video: "https://youtu.be/La_8Dh7TA04"
+      },
+      {
+        slug: "aevum-pqc-escrow",
+        title: "Aevum PQC Escrow",
+        domain: "pqc",
+        domainLabel: "Post-Quantum & Identity",
+        stack: "QDay Chain · Lamport-SHA256 · EIP-3009",
+        summary: "Quantum-resistant escrow combining Lamport-SHA256 one-time signatures with EIP-3009 gasless settlement on QDay Chain.",
+        repo: "https://github.com/alphonshhhomenicmtu/aevum-pqc-escrow",
+        demo: "https://alphonshhhomenicmtu.github.io/aevum-pqc-escrow/",
+        deck: "https://alphonshhhomenicmtu.github.io/aevum-pqc-escrow/aevum-pqc-deck.pdf",
+        video: "https://youtu.be/nkpk0sRM6qs"
+      },
+      {
+        slug: "proofvault-midnight",
+        title: "ProofVault",
+        domain: "zk",
+        domainLabel: "ZK & DeFi Security",
+        stack: "Midnight · Compact 0.36.1 · ZK",
+        summary: "Zero-knowledge selective-disclosure treasury built on Midnight Compact, proving solvency and policy compliance without leaking balances.",
+        repo: "https://github.com/alphonshhhomenicmtu/proofvault-midnight",
+        demo: "https://alphonshhhomenicmtu.github.io/proofvault-midnight/",
+        deck: "https://alphonshhhomenicmtu.github.io/proofvault-midnight/proofvault-deck.pdf",
+        video: "https://youtu.be/2SAttW3TaCU"
+      },
+      {
+        slug: "omniguard-ai",
+        title: "OmniGuard AI",
+        domain: "zk",
+        domainLabel: "ZK & DeFi Security",
+        stack: "Reactive Omni · Solidity · Cross-Chain",
+        summary: "Sub-second cross-chain DeFi protection engine with automated reactive circuit breakers on Reactive Omni.",
+        repo: "https://github.com/alphonshhhomenicmtu/omniguard-ai",
+        demo: "https://alphonshhhomenicmtu.github.io/omniguard-ai/",
+        deck: "https://alphonshhhomenicmtu.github.io/omniguard-ai/omniguard-deck.pdf",
+        video: "https://youtu.be/pggBrUXMLTo"
+      },
+      {
+        slug: "horizonquant-hsk",
+        title: "HorizonQuant Agent",
+        domain: "zk",
+        domainLabel: "ZK & DeFi Security",
+        stack: "HashKey Chain · EIP-712 · Foundry",
+        summary: "Non-custodial EIP-712 AI trading and deterministic risk vault enforcing hard drawdown and position bounds on HashKey Chain.",
+        repo: "https://github.com/alphonshhhomenicmtu/horizonquant-hsk",
+        demo: "https://alphonshhhomenicmtu.github.io/horizonquant-hsk/",
+        deck: "https://alphonshhhomenicmtu.github.io/horizonquant-hsk/horizonquant-deck.pdf",
+        video: "https://youtu.be/LRU8ifuRyeM"
+      },
+      {
+        slug: "basisdesk-soso",
+        title: "BasisDesk",
+        domain: "zk",
+        domainLabel: "ZK & DeFi Security",
+        stack: "SoSoValue · SoDEX · ValueChain",
+        summary: "On-chain quant terminal tracking perpetual basis spreads, funding rates, and execution telemetry across SoDEX and ValueChain.",
+        repo: "https://github.com/alphonshhhomenicmtu/basisdesk-soso",
+        demo: "https://alphonshhhomenicmtu.github.io/basisdesk-soso/",
+        deck: "https://alphonshhhomenicmtu.github.io/basisdesk-soso/basisdesk-deck.pdf",
+        video: "https://youtu.be/a936c4mz-gk"
+      },
+      {
+        slug: "aegismm-agentic-markets",
+        title: "AegisMM",
+        domain: "zk",
+        domainLabel: "ZK & DeFi Security",
+        stack: "Uniswap · ENS · Hedera HCS",
+        summary: "ENS-governed autonomous market maker pairing Uniswap liquidity execution with immutable Hedera Consensus Service audit logs.",
+        repo: "https://github.com/alphonshhhomenicmtu/aegismm-agentic-markets",
+        demo: "https://alphonshhhomenicmtu.github.io/aegismm-agentic-markets/",
+        deck: "https://alphonshhhomenicmtu.github.io/aegismm-agentic-markets/aegismm-architecture-deck.pdf",
+        video: "https://youtu.be/u7LpbzdVYrQ"
+      },
+      {
+        slug: "opengrant-mesh-agentic-web",
+        title: "OpenGrant Mesh",
+        domain: "agent",
+        domainLabel: "Multi-Agent Infra",
+        stack: "Agentic Web MVP 0.3 · TypeScript",
+        summary: "Multi-agent grant discovery and conformance mesh implementing Agentic Web MVP Profile 0.3 with verifiable capability routing.",
+        repo: "https://github.com/alphonshhhomenicmtu/opengrant-mesh-agentic-web",
+        demo: "https://alphonshhhomenicmtu.github.io/opengrant-mesh-agentic-web/",
+        deck: "https://alphonshhhomenicmtu.github.io/opengrant-mesh-agentic-web/opengrant-mesh-deck.pdf",
+        video: "https://youtu.be/IcZta5OiItA"
+      },
+      {
+        slug: "hearthbounty",
+        title: "HearthBounty",
+        domain: "agent",
+        domainLabel: "Multi-Agent Infra",
+        stack: "Gno.land · Gno Realm · MCP",
+        summary: "On-chain micro-bounty escrow realm and Model Context Protocol agent hub built in pure Gno on Gno.land.",
+        repo: "https://github.com/alphonshhhomenicmtu/hearthbounty",
+        demo: "https://alphonshhhomenicmtu.github.io/hearthbounty/",
+        deck: "https://alphonshhhomenicmtu.github.io/hearthbounty/hearthbounty-deck.pdf",
+        video: "https://youtu.be/vK6z7MJiRAk"
+      },
+      {
+        slug: "sentinel-minion-cortensor",
+        title: "Sentinel-Minion",
+        domain: "agent",
+        domainLabel: "Multi-Agent Infra",
+        stack: "Cortensor · PoI Audit · Security",
+        summary: "Verifiable Proof-of-Inference audit and secret redaction guard protecting decentralized inference pipelines on Cortensor.",
+        repo: "https://github.com/alphonshhhomenicmtu/sentinel-minion-cortensor",
+        demo: "https://alphonshhhomenicmtu.github.io/sentinel-minion-cortensor/",
+        deck: "https://alphonshhhomenicmtu.github.io/sentinel-minion-cortensor/sentinel-minion-deck.pdf",
+        video: "https://youtu.be/uKIHzoATPuA"
+      },
+      {
+        slug: "gensyn-delphi-miner",
+        title: "Gensyn Delphi Miner",
+        domain: "agent",
+        domainLabel: "Multi-Agent Infra",
+        stack: "Gensyn Delphi · Python · Telemetry",
+        summary: "Continuous evidence miner and API conformance suite engineered for Gensyn Delphi prediction and evaluation markets.",
+        repo: "https://github.com/alphonshhhomenicmtu/gensyn-delphi-miner",
+        demo: "https://alphonshhhomenicmtu.github.io/gensyn-delphi-miner/",
+        deck: "https://alphonshhhomenicmtu.github.io/gensyn-delphi-miner/delphi-miner-deck.pdf",
+        video: "https://youtu.be/ghRzxNW0_rI"
+      },
+      {
+        slug: "flux-in-production-studio",
+        title: "FLUX: In Production Studio",
+        domain: "agent",
+        domainLabel: "Multi-Agent Infra",
+        stack: "BFL FLUX · 24fps Cinema Pipeline",
+        summary: "Deterministic 24fps cinema and visual continuity pipeline orchestrating Black Forest Labs FLUX generation.",
+        repo: "https://github.com/alphonshhhomenicmtu/flux-in-production-studio",
+        demo: "https://alphonshhhomenicmtu.github.io/flux-in-production-studio/",
+        deck: "https://alphonshhhomenicmtu.github.io/flux-in-production-studio/flux-production-deck.pdf",
+        video: "https://youtu.be/ravl_6X0nKE"
+      }
+    ];
+
+    const BADGE_CLASS = {
+      wearables: "badge-wearables",
+      pqc: "badge-pqc",
+      zk: "badge-zk",
+      agent: "badge-agent"
+    };
+
+    let activeDomain = "all";
+    let searchQuery = "";
+
+    const grid = document.getElementById("project-grid");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const searchInput = document.getElementById("search-input");
+
+    function renderProjects() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = PROJECTS.filter((item) => {
+        const domainMatch = activeDomain === "all" || item.domain === activeDomain;
+        if (!domainMatch) return false;
+        if (!q) return true;
+        return (
+          item.title.toLowerCase().includes(q) ||
+          item.slug.toLowerCase().includes(q) ||
+          item.stack.toLowerCase().includes(q) ||
+          item.summary.toLowerCase().includes(q)
+        );
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div class="empty-state">No projects match the current filter.</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map(
+          (item) => `
+          <article class="card" data-domain="${item.domain}">
+            <div>
+              <div class="card-meta">
+                <span class="badge ${BADGE_CLASS[item.domain]}">${item.domainLabel}</span>
+                <span class="stack-tag">${item.stack}</span>
+              </div>
+              <h2>${item.title}</h2>
+              <p>${item.summary}</p>
+            </div>
+            <div class="card-links">
+              <a class="link-pill" href="${item.repo}" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+              <a class="link-pill" href="${item.demo}" target="_blank" rel="noopener noreferrer">Live Demo</a>
+              <a class="link-pill" href="${item.deck}" target="_blank" rel="noopener noreferrer">PDF Deck</a>
+              <a class="link-pill" href="${item.video}" target="_blank" rel="noopener noreferrer">YouTube Demo</a>
+            </div>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeDomain = btn.dataset.domain;
+        renderProjects();
+      });
+    });
+
+    searchInput.addEventListener("input", (event) => {
+      searchQuery = event.target.value;
+      renderProjects();
+    });
+
+    renderProjects();
+  </script>
+</body>
+</html>
