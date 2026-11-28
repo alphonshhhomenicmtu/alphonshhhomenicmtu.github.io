@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Alphonso Labs: Engineering Portfolio</title>
-  <meta name="description" content="Alphonso Labs: Independent AI Systems, Post-Quantum Security & Zero-Knowledge Engineering. 1051/1051 passing automated tests across 23 open-source repositories, 22 live web demos, 22 PDF decks, and 18 walkthroughs.">
+  <meta name="description" content="Alphonso Labs: Independent AI Systems, Post-Quantum Security & Zero-Knowledge Engineering. 1238/1238 passing automated tests across 24 open-source repositories, 24 live web demos, 22 PDF decks, and 18 walkthroughs.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f17'/%3E%3Cpath d='M32 10L52 50H42L32 29L22 50H12L32 10Z' fill='%2338bdf8'/%3E%3Ccircle cx='32' cy='46' r='4' fill='%2334d399'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -17,7 +17,7 @@
           <h1>Alphonso Labs</h1>
           <p class="subtitle">
             Independent AI Systems, Post-Quantum Security &amp; Zero-Knowledge Engineering.
-            Twenty-two releases include a live deployment and an architecture deck. The offline GRPO kit ships source, single-GPU configs, and an offline dry-run.
+            Every release includes a live deployment. Twenty-two also include an architecture deck. The GRPO kit's published check is an offline dry-run: mock grader, no live train, no API spend.
           </p>
         </div>
         <div class="header-actions">
@@ -28,15 +28,15 @@
 
       <div class="stats-bar">
         <div class="stat-box">
-          <div class="stat-value">23</div>
+          <div class="stat-value">24</div>
           <div class="stat-label">Open-Source Repositories</div>
         </div>
         <div class="stat-box">
-          <div class="stat-value">1051</div>
+          <div class="stat-value">1238</div>
           <div class="stat-label">Passing Automated Tests</div>
         </div>
         <div class="stat-box">
-          <div class="stat-value">22</div>
+          <div class="stat-value">24</div>
           <div class="stat-label">Live Web Deployments</div>
         </div>
         <div class="stat-box">
@@ -54,8 +54,8 @@
   <main class="container">
     <section class="controls" aria-label="Filter projects">
       <div class="filter-group" id="filter-group">
-        <button class="filter-btn active" type="button" data-domain="all">All (23)</button>
-        <button class="filter-btn" type="button" data-domain="wearables">Wearables (2)</button>
+        <button class="filter-btn active" type="button" data-domain="all">All (24)</button>
+        <button class="filter-btn" type="button" data-domain="wearables">Wearables (3)</button>
         <button class="filter-btn" type="button" data-domain="pqc">Post-Quantum (3)</button>
         <button class="filter-btn" type="button" data-domain="zk">ZK &amp; DeFi (5)</button>
         <button class="filter-btn" type="button" data-domain="agent">Agents &amp; Products (13)</button>
@@ -106,6 +106,19 @@
         video: "https://youtu.be/zXjNW24c8-8"
       },
       {
+        slug: "glancemate-rokid-spatial-joy",
+        title: "GlanceMate",
+        domain: "wearables",
+        domainLabel: "Wearables",
+        stack: "Rokid Spatial Joy · Python · Agora",
+        summary: "Voice-first AR glasses copilot for Rokid Spatial Joy: menu translation with FX, receipt split, sign navigation, and hardware error codes. The suite runs offline with no API key.",
+        metrics: "61/61 pytest PASS",
+        repo: "https://github.com/alphonshhhomenicmtu/glancemate-rokid-spatial-joy",
+        demo: "https://alphonshhhomenicmtu.github.io/glancemate-rokid-spatial-joy/",
+        deck: null,
+        video: null
+      },
+      {
         slug: "aegis402-concordium",
         title: "Aegis402",
         domain: "pqc",
@@ -125,7 +138,7 @@
         domainLabel: "Post-Quantum & Identity",
         stack: "QoreChain · EVM Policy Registry · MCP",
         summary: "Post-quantum AI agent firewall and scoped EVM policy registry guarding autonomous treasury execution on QoreChain.",
-        metrics: "68/68 (24 Forge incl. 8,192 invariants + 36 Core + 8 Web) · Slither 0 H/M · live QoreX EVM 9800 pqcVerify=true",
+        metrics: "72/72 (20 Forge incl. 8,192 invariants + 43 Core + 9 Web) · Slither 0 H/M · live QoreX EVM 9800 pqcVerify=true",
         repo: "https://github.com/alphonshhhomenicmtu/aegisqore-qorechain",
         demo: "https://alphonshhhomenicmtu.github.io/aegisqore-qorechain/",
         deck: "https://alphonshhhomenicmtu.github.io/aegisqore-qorechain/aegisqore-deck.pdf",
@@ -268,7 +281,7 @@
         domainLabel: "Multi-Agent Infra",
         stack: "BFL FLUX · 24fps Cinema Pipeline",
         summary: "Deterministic 24fps cinema and visual continuity pipeline orchestrating Black Forest Labs FLUX generation.",
-        metrics: "33/33 pytest PASS · BFL live-swap + Broadcast Mastering Auditor (-14.2 LUFS)",
+        metrics: "34/34 pytest PASS · BFL live-swap + Broadcast Mastering Auditor (-14.2 LUFS)",
         repo: "https://github.com/alphonshhhomenicmtu/flux-in-production-studio",
         demo: "https://alphonshhhomenicmtu.github.io/flux-in-production-studio/",
         deck: "https://alphonshhhomenicmtu.github.io/flux-in-production-studio/flux-production-deck.pdf",
@@ -373,9 +386,9 @@
         domainLabel: "RL / Post-Training",
         stack: "Python 3.12 · GRPO · White Circle",
         summary: "Offline group-relative policy optimization with a White Circle /api/events grader and single-GPU YAML configs. The published check is an offline dry-run: mock grader, no live train, no API spend.",
-        metrics: "25/25 pytest PASS on Python 3.12 (offline dry-run)",
+        metrics: "146/146 pytest PASS on Python 3.12 (offline dry-run)",
         repo: "https://github.com/alphonshhhomenicmtu/halo-offline-grpo-kit",
-        demo: null,
+        demo: "https://alphonshhhomenicmtu.github.io/halo-offline-grpo-kit/",
         deck: null,
         video: null
       }
